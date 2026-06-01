@@ -1,0 +1,639 @@
+Aqui está o código HTML/CSS modificado com a paleta de cores rosinha e prata:
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor&Arte - Receitas Doces e Salgadas | Rosa & Prata</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #f8f0f5 100%);
+            color: #4a2e3b;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar - rosa e prata */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5e0e8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d9a7b0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c08490;
+        }
+
+        /* header / nav - efeito vidro prateado rosado */
+        .navbar {
+            background: rgba(255, 245, 248, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #e2cbd3;
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e8a2b2, #b8879b, #a0a0b0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            background: none;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            color: #e8a2b2;
+            margin-right: 6px;
+            text-shadow: 0 0 2px silver;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #7c5f6b;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #d4718b;
+            text-shadow: 0 0 1px silver;
+        }
+        .btn-contato {
+            background: linear-gradient(145deg, #e8a2b2, #d68b9f);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-contato:hover {
+            background: linear-gradient(145deg, #dc8da0, #c9778c);
+            transform: scale(0.97);
+            box-shadow: 0 2px 10px rgba(192, 110, 132, 0.3);
+        }
+
+        /* hero section - gradiente rosa e cinza prateado */
+        .hero {
+            background: linear-gradient(115deg, #ffeef3 0%, #f8e4ec 45%, #e8dfe4 100%);
+            padding: 3rem 2rem 4rem;
+            text-align: center;
+            border-bottom: 1px solid #e9cfda;
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #905d6e;
+            text-shadow: 2px 2px 10px rgba(216, 156, 176, 0.2);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #aa7b8b;
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+        .badge-cat {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2c1cd;
+            color: #805f6b;
+        }
+        .badge i {
+            margin-right: 8px;
+            color: #e8a2b2;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* seções de categoria */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            border-left: 6px solid #e8a2b2;
+            padding-left: 1rem;
+            color: #855f6d;
+        }
+        .section-title i {
+            margin-right: 10px;
+            color: #df8aa2;
+            text-shadow: 0 0 2px #c0c0c0;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        /* card de receita - rosa suave e detalhes prata */
+        .recipe-card {
+            background: #ffffffec;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(128, 90, 102, 0.12);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid #eedbe2;
+        }
+        .recipe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -12px rgba(173, 112, 130, 0.2), 0 0 0 1px #f0ced9;
+        }
+        .card-img {
+            height: 190px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #cab0bb, #b591a3);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .card-content {
+            padding: 1.2rem 1.3rem 1.5rem;
+        }
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #6b4857;
+        }
+        .card-desc {
+            color: #957181;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 0.6rem 0;
+        }
+        .meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: #c295a7;
+        }
+        .meta i {
+            margin-right: 5px;
+            color: #e8a2b2;
+        }
+
+        /* modal (popup receita) - tons prateados e rosa */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(90, 60, 70, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fffbfd;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 1.8rem;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+            animation: fadeUp 0.2s ease;
+            border: 1px solid #eed1dd;
+        }
+        @keyframes fadeUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #b4869a;
+            transition: 0.2s;
+        }
+        .modal-close:hover {
+            color: #df7b98;
+        }
+        .modal-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px;
+            margin-bottom: 1rem;
+            border: 1px solid #eedae3;
+        }
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #7c5666;
+        }
+        .modal-ingredientes, .modal-preparo {
+            margin-top: 1rem;
+        }
+        .modal-ingredientes h4, .modal-preparo h4 {
+            font-size: 1.2rem;
+            border-left: 4px solid #e8a2b2;
+            padding-left: 12px;
+            margin-bottom: 10px;
+            color: #8d6777;
+        }
+        .modal-ingredientes ul, .modal-preparo p {
+            padding-left: 1rem;
+            color: #6f4d5c;
+            line-height: 1.5;
+        }
+        .modal-ingredientes li {
+            margin-left: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .modal-ingredientes li i {
+            color: #e0a1b4;
+            margin-right: 6px;
+        }
+
+        /* newsletter - rosa suave e toques prateados */
+        .newsletter {
+            background: linear-gradient(125deg, #feeef4, #f7e5ed);
+            padding: 2.5rem;
+            border-radius: 48px;
+            text-align: center;
+            margin: 2rem 0 2rem;
+            border: 1px solid #eedae3;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+        .newsletter h3 {
+            font-size: 1.6rem;
+            color: #946f80;
+        }
+        .newsletter input {
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid #e6cad5;
+            background: white;
+            width: 260px;
+            margin: 1rem 0.5rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        .newsletter input:focus {
+            border-color: #e8a2b2;
+            box-shadow: 0 0 0 3px rgba(232, 162, 178, 0.2);
+        }
+        .newsletter button {
+            background: linear-gradient(145deg, #e8a2b2, #da8ca1);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .newsletter button:hover {
+            background: linear-gradient(145deg, #dc8ea0, #ce7a90);
+            transform: scale(0.97);
+        }
+
+        footer {
+            background: #3d2e35;
+            background-image: linear-gradient(145deg, #47353e, #35252d);
+            color: #eed5df;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 28px 28px 0 0;
+            border-top: 1px solid #b894a4;
+        }
+        footer i {
+            color: #e8a2b2;
+        }
+
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-crown"></i> Sabor&Arte
+        </div>
+        <ul class="nav-links">
+            <li><a href="#doces">Doces</a></li>
+            <li><a href="#salgados">Salgados</a></li>
+            <li><a href="#news">Novidades</a></li>
+            <li><a href="#" class="btn-contato" id="contatoBtn"><i class="fas fa-heart"></i> Contato</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Doçura em cada receita</h1>
+        <p>Toque rosado, sabor prateado — doces que encantam e salgados que abraçam.</p>
+        <div class="badge-cat">
+            <div class="badge"><i class="fas fa-cake-candles"></i> Sobremesas</div>
+            <div class="badge"><i class="fas fa-pizza-slice"></i> Pratos principais</div>
+            <div class="badge"><i class="fas fa-mug-hot"></i> Momentos especiais</div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Seção Doces -->
+    <div id="doces">
+        <div class="section-title"><i class="fas fa-cookie-bite"></i> Receitas Doces</div>
+        <div class="cards-grid" id="doces-grid"></div>
+    </div>
+
+    <!-- Seção Salgados -->
+    <div id="salgados">
+        <div class="section-title"><i class="fas fa-bacon"></i> Receitas Salgadas</div>
+        <div class="cards-grid" id="salgados-grid"></div>
+    </div>
+
+    <!-- Newsletter -->
+    <div id="news" class="newsletter">
+        <h3><i class="fas fa-envelope-open-text"></i> Receitas fresquinhas no seu e-mail</h3>
+        <p>Cadastre-se e ganhe um e-book exclusivo com 10 sobremesas rosadas!</p>
+        <input type="email" placeholder="seu melhor e-mail" id="emailInput">
+        <button id="subscribeBtn"><i class="fas fa-paper-plane"></i> Assinar</button>
+        <p id="msgNews" style="margin-top: 10px; font-size: 0.8rem;"></p>
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-heart"></i> Sabor&Arte — Cozinhar com afeto e delicadeza</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">© 2025 · paleta rosa & prata | receitas caseiras</p>
+</footer>
+
+<!-- Modal de detalhes da receita -->
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div id="modalImg" class="modal-img"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-ingredientes">
+            <h4><i class="fas fa-list-ul"></i> Ingredientes</h4>
+            <ul id="modalIngredientes"></ul>
+        </div>
+        <div class="modal-preparo">
+            <h4><i class="fas fa-whisk"></i> Modo de preparo</h4>
+            <p id="modalPreparo"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // BASE DE DADOS DE RECEITAS (doces + salgados)
+    const recipes = [
+        // DOCES ====================================
+        {
+            id: 1,
+            name: "Brownie de Chocolate com Nozes",
+            category: "doce",
+            shortDesc: "Crocante por fora, macio por dentro - puro prazer.",
+            img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format",
+            ingredients: ["200g de chocolate meio amargo", "3 ovos", "1 xícara de açúcar", "100g de manteiga", "1/2 xícara de farinha", "50g de nozes picadas"],
+            prep: "Derreta o chocolate com a manteiga. Bata ovos e açúcar, misture o chocolate, acrescente farinha e nozes. Asse em forno 180°C por 25 min."
+        },
+        {
+            id: 2,
+            name: "Torta de Limão com Merengue",
+            category: "doce",
+            shortDesc: "A combinação perfeita de azedinho e doce.",
+            img: "https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&auto=format",
+            ingredients: ["1 pacote de biscoito maisena", "100g manteiga", "1 lata de leite condensado", "suco de 3 limões", "3 claras", "6 colheres de açúcar"],
+            prep: "Faixa de biscoito triturado com manteiga. Recheio: leite condensado + suco de limão. Cobertura: merengue de claras com açúcar. Leve ao forno para dourar."
+        },
+        {
+            id: 3,
+            name: "Pavê de Morango",
+            category: "doce",
+            shortDesc: "Camadas cremosas e morangos frescos.",
+            img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&auto=format",
+            ingredients: ["2 caixas de morango", "1 lata de creme de leite", "1 lata de leite condensado", "1 pacote de biscoito champagne", "1 xícara de leite"],
+            prep: "Intercale camadas de biscoito umedecido no leite, creme (leite condensado+creme de leite) e morangos picados. Finalize com morangos inteiros."
+        },
+        {
+            id: 4,
+            name: "Cookie Americano de Chocolate",
+            category: "doce",
+            shortDesc: "Macio, com pedaços de chocolate e crocante na borda.",
+            img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&auto=format",
+            ingredients: ["125g manteiga", "1/2 xícara açúcar mascavo", "1 ovo", "1 xícara farinha", "200g gotas chocolate", "1 colher de essência baunilha"],
+            prep: "Misture manteiga com açúcares, adicione ovo e farinha, depois as gotas de chocolate. Modele bolinhas e asse até dourar."
+        },
+        // SALGADOS =================================
+        {
+            id: 5,
+            name: "Risoto de Cogumelos com Parmesão",
+            category: "salgado",
+            shortDesc: "Cremoso, reconfortante e cheio de sabor.",
+            img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=500&auto=format",
+            ingredients: ["1 xícara arroz arbóreo", "200g cogumelos Paris", "1 cebola picada", "caldo de legumes", "vinho branco", "50g parmesão", "manteiga"],
+            prep: "Refogue cebola e cogumelos, acrescente arroz, refogue com vinho. Adicione caldo aos poucos mexendo. Finalize com manteiga e parmesão."
+        },
+        {
+            id: 6,
+            name: "Frango à Parmegiana",
+            category: "salgado",
+            shortDesc: "Filé empanado, molho de tomate e muito queijo.",
+            img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&auto=format",
+            ingredients: ["2 filés de frango", "farinha de rosca", "1 ovo", "molho de tomate", "200g mussarela", "queijo parmesão ralado"],
+            prep: "Emerge os filés no ovo e farinha de rosca, frite. Cubra com molho, mussarela e parmesão, leve ao forno gratinar."
+        },
+        {
+            id: 7,
+            name: "Escondidinho de Carne Seca",
+            category: "salgado",
+            shortDesc: "Camadas de purê e carne dessalgada, gratinado.",
+            img: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=500&auto=format",
+            ingredients: ["500g carne seca", "1 kg mandioca ou batata", "manteiga", "creme de leite", "queijo coalho ralado"],
+            prep: "Cozinhe e amasse a mandioca (purê). Desfie a carne seca refogada. Monte camadas: purê, carne, purê, queijo e gratine."
+        },
+        {
+            id: 8,
+            name: "Torta de Liquidificador (Frango com milho)",
+            category: "salgado",
+            shortDesc: "Prática, fofinha e deliciosa para qualquer hora.",
+            img: "https://images.unsplash.com/photo-1627308595125-af186a4be853?w=500&auto=format",
+            ingredients: ["2 xícaras de leite", "3 ovos", "1 xícara de óleo", "2 xícaras farinha trigo", "fermento", "frango desfiado", "milho", "azeitona"],
+            prep: "Bata no liquidificador leite, ovos, óleo e farinha. Misture fermento. Despeje metade da massa, recheio e cubra. Asse 180° por 35 min."
+        }
+    ];
+
+    // separar por categoria
+    const doces = recipes.filter(r => r.category === "doce");
+    const salgados = recipes.filter(r => r.category === "salgado");
+
+    function renderCards(categoryArray, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        categoryArray.forEach(recipe => {
+            const card = document.createElement("div");
+            card.classList.add("recipe-card");
+            card.setAttribute("data-id", recipe.id);
+            card.innerHTML = `
+                <div class="card-img" style="background-image: url('${recipe.img}');">
+                    <span class="card-tag">${recipe.category === "doce" ? "🍰 Doce" : "🧂 Salgado"}</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">${recipe.name}</div>
+                    <div class="card-desc">${recipe.shortDesc}</div>
+                    <div class="meta"><i class="fas fa-clock"></i> 30-50min • <i class="fas fa-utensils"></i> Fácil</div>
+                </div>
+            `;
+            card.addEventListener("click", () => openModal(recipe.id));
+            container.appendChild(card);
+        });
+    }
+
+    function openModal(id) {
+        const recipe = recipes.find(r => r.id === id);
+        if (!recipe) return;
+        const modal = document.getElementById("recipeModal");
+        document.getElementById("modalTitle").innerText = recipe.name;
+        document.getElementById("modalImg").style.backgroundImage = `url('${recipe.img}')`;
+        const ingredList = document.getElementById("modalIngredientes");
+        ingredList.innerHTML = "";
+        recipe.ingredients.forEach(ing => {
+            const li = document.createElement("li");
+            li.innerHTML = `<i class="fas fa-heart" style="color:#e8a2b2; font-size:0.7rem;"></i> ${ing}`;
+            ingredList.appendChild(li);
+        });
+        document.getElementById("modalPreparo").innerHTML = `<i class="fas fa-star"></i> ${recipe.prep}`;
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        const modal = document.getElementById("recipeModal");
+        modal.style.display = "none";
+    }
+
+    function setupNewsletter() {
+        const btn = document.getElementById("subscribeBtn");
+        const msg = document.getElementById("msgNews");
+        btn.addEventListener("click", () => {
+            const emailInput = document.getElementById("emailInput");
+            const email = emailInput.value.trim();
+            if (!email || !email.includes("@")) {
+                msg.innerHTML = "💌 Por favor, insira um e-mail válido.";
+                msg.style.color = "#c06782";
+                return;
+            }
+            msg.innerHTML = "🎀 Obrigado! Você receberá receitas especiais em breve.";
+            msg.style.color = "#8e6c7a";
+            emailInput.value = "";
+            setTimeout(() => {
+                msg.innerHTML = "";
+            }, 3500);
+        });
+    }
+
+    function contactAlert() {
+        const btn = document.getElementById("contatoBtn");
+        if(btn) {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                alert("📧 Entre em contato: contato@saborarte.com.br | Telefone: (11) 99999-2222");
+            });
+        }
+    }
+
+    function init() {
+        renderCards(doces, "doces-grid");
+        renderCards(salgados, "salgados-grid");
+        setupNewsletter();
+        contactAlert();
+
+        const modal = document.getElementById("recipeModal");
+        const closeSpan = document.querySelector(".modal-close");
+        closeSpan.addEventListener("click", closeModal);
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+
+    init();
+</script>
+</body>
+</html>
+```
